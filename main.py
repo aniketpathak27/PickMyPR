@@ -2,13 +2,13 @@ import requests
 
 link = input("Enter the link of repo to search:")
 
-short = (link.split("/"))
-print(short)
-print(f"Source: {short[2]}\nOrg: {short[3]}\nProject: {short[4]}\nIssue: {short[6]}")
+part_url = (link.split("/"))
+print(part_url)
+print(f"Source: {part_url[2]}\nOrg: {part_url[3]}\nProject: {part_url[4]}\nIssue: {part_url[6]}")
 
-flink = (f"https://api.github.com/repos/{short[3]}/{short[4]}/issues/{short[6]}")
+api_url = (f"https://api.github.com/repos/{part_url[3]}/{part_url[4]}/issues/{part_url[6]}")
 
-response = requests.get(flink)
+response = requests.get(api_url)
 
 data = response.json()
 print(data["title"])
