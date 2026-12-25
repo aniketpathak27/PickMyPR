@@ -12,10 +12,9 @@ response = requests.get(flink)
 
 data = response.json()
 print(data["title"])
-print(data["assignee"])
 
-# if data["assignees"] == "None":
-#     print("No one is assigned")
-
-# else:
-#     print(f"{data["assignee"]} is assigned to this issue")
+if not data["assignees"]:
+    print("Free: No one is assigned")
+else:
+    username = data["assignees"][0]["login"]
+    print(f"Taken: {username} is assigned to this issue")
