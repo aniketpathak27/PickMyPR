@@ -24,4 +24,4 @@ if not data["items"]:
     print("Empty: No data present")
 else:
     for issue in data["items"]:
-        print(f"title: {issue['title']}\ndate: {issue["updated_at"]}\ncomments: {issue["comments"]}\nlink: {issue["html_url"]}\n")
+        print(f"title: {issue['title']}\ndate: {issue["updated_at"][:10]}\ncomments: {issue["comments"]}\nlink: {issue["html_url"]}\n")
