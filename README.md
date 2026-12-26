@@ -76,8 +76,6 @@ https://github.com/OWNER/REPO/issues/NUMBER
 
 - [x] Check whether an issue is assigned
 - [x] Search by language and keyword
-- [ ] Number the search results and check a chosen one
-- [ ] Handle errors and invalid input
 - [ ] Detect claim comments and linked pull requests
 - [ ] Availability score with reasons
 - [ ] Web interface
