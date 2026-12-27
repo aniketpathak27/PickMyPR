@@ -23,5 +23,25 @@ data = response.json()
 if not data["items"]:
     print("Empty: No data present")
 else:
-    for issue in data["items"]:
-        print(f"title: {issue['title']}\ndate: {issue["updated_at"][:10]}\ncomments: {issue["comments"]}\nlink: {issue["html_url"]}\n")
+    for number, issue in enumerate(data["items"], start=1):
+        print(f"{number}. title: {issue['title']}\ndate: {issue['updated_at'][:10]}\ncomments: {issue['comments']}\nlink: {issue['html_url']}\n")
+
+while True:
+    try:
+        choice = int(input("Pick a number: "))
+        
+    except ValueError:
+        print("Invalid input! Enter a number.")
+        continue
+
+    else:
+        if 1 <= choice <= len(data["items"]):
+            selected = data["items"][choice - 1]
+            print(selected["title"])
+            print(selected["html_url"])
+            print(selected["body"])
+            break
+
+        else:
+            print("That number is not in the list.")
+            continue
