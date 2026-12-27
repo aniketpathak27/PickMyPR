@@ -1,76 +1,37 @@
 import requests
 
+from core import search_issues, check_comments
+
 language = input("Enter language: ")
-keyword = input("Keyword to support:")
+keyword = input("Keyword: ")
 
-query = (f'label:"good first issue" state:open type:issue no:assignee language:{language} {keyword} -linked:pr')
-
-url = "https://api.github.com/search/issues"
-params = {
-    "q": query,
-    "sort" : "updated",
-    "per_page": 10
-}
 try:
-    response = requests.get(url, params=params, timeout=10)
-except requests.exceptions.RequestException:
-    print("Connect nahi ho paaya. Internet check karo.")
-    raise SystemExit
+    issues = search_issues(language, keyword)
 
-print(response.url)
-data = response.json()
-
-phrases = [
-    "i'll work", "i will work", "assign me", "assign this to me",
-    "can i work", "i'll take this", "working on this",
-    "i can take this", "like to work on this",
-    "like to claim this", "i can fix this",
-]
- 
-if not data["items"]:
-    print("Empty: No data present")
-else:
-    for number, issue in enumerate(data["items"], start=1):
-        print(f"{number}. title: {issue['title']}\ndate: {issue['updated_at'][:10]}\ncomments: {issue['comments']}\nlink: {issue['html_url']}\n")
-
-while True:
-    try:
-        choice = int(input("Pick a number: "))
-        
-    except ValueError:
-        print("Invalid input! Enter a number.")
-        continue
-
+    if not issues:
+        print("No issues found")
     else:
-        if 1 <= choice <= len(data["items"]):
-            selected = data["items"][choice - 1]
-            print(selected["title"])
-            print(selected["html_url"])
-            print(selected["body"])
+        for number, issue in enumerate(issues, start=1):
+            print(f"{number}. {issue['title']}\n{issue['html_url']}\n")
 
-            response = requests.get(selected["comments_url"], timeout=10)
-            comments = response.json()
-            if response.status_code != 200:
-                print("Could not fetch comments:", response.status_code)
-            elif not comments:
-                print("No comments yet")
-            else:
-                claims = []
-                for comment in comments:
-                    body = (comment["body"] or "").lower().replace("’", "'")
-                    if any(phrase in body for phrase in phrases):
-                        claims.append(comment)
+        while True:
+            try:
+                choice = int(input("Pick a number: "))
+            except ValueError:
+                print("Enter a number.")
+                continue
+            if 1 <= choice <= len(issues):
+                break
+            print("Not in the list.")
 
-                if claims:
-                    print("Someone may be working on it:")
-                    for c in claims:
-                        print(c["user"]["login"], c["created_at"][:10])
-                else:
-                    print("Looks free")
-            break
-
-        else:
-            print("That number is not in the list.")
-            continue
-
+        claims = check_comments(issues[choice - 1])
         
+        if claims:
+            print("Someone may be working on it:")
+            for c in claims:
+                print(c["user"]["login"], c["created_at"][:10])
+        else:
+            print("Looks free to take")
+
+except requests.exceptions.RequestException as error:
+    print("GitHub request failed:", error)
