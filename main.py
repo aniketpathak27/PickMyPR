@@ -1,20 +1,33 @@
 import requests
+from core import get_issue, check_comments
 
-link = input("Enter the link of repo to search:")
+link = input("Enter issue link: ")
 
-part_url = (link.split("/"))
-print(part_url)
-print(f"Source: {part_url[2]}\nOrg: {part_url[3]}\nProject: {part_url[4]}\nIssue: {part_url[6]}")
+try:
+    issue = get_issue(link)
+    print(issue["title"])
 
-api_url = (f"https://api.github.com/repos/{part_url[3]}/{part_url[4]}/issues/{part_url[6]}")
+    if issue["state"] == "closed":
+        print("Closed: this issue is no longer available")
+    elif issue["assignees"]:
+        print(f"Taken: {issue['assignees'][0]['login']} is assigned")
+    else:
+        claims = check_comments(issue)
+        if claims:
+            print("Someone may be working on it:")
+            for c in claims:
+                print(c["user"]["login"], c["created_at"][:10])
+        else:
+            print("Looks free")
 
-response = requests.get(api_url)
+except ValueError as error:
+    print(error)
 
-data = response.json()
-print(data["title"])
+except requests.exceptions.HTTPError as error:
+    if error.response.status_code == 404:
+        print("Issue not found. Check the link.")
+    else:
+        print("error from Github Side:", error.response.status_code)
 
-if not data["assignees"]:
-    print("Free: No one is assigned")
-else:
-    username = data["assignees"][0]["login"]
-    print(f"Taken: {username} is assigned to this issue")
+except requests.exceptions.RequestException as error:
+    print("Network problem:", error)
