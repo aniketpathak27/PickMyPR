@@ -68,7 +68,6 @@ https://github.com/OWNER/REPO/issues/NUMBER
 
 ## Limitations
 
-- "Unassigned" doesn't guarantee an issue is free. Someone may have asked for it in the comments or opened a pull request.
 - Requests are made without a token, so GitHub limits how many you can make. If you hit the limit, wait a little and try again.
 - `main.py` expects a correctly formed issue link.
 
@@ -76,7 +75,7 @@ https://github.com/OWNER/REPO/issues/NUMBER
 
 - [x] Check whether an issue is assigned
 - [x] Search by language and keyword
-- [ ] Detect claim comments and linked pull requests
+- [x] Detect claim comments and linked pull requests
 - [ ] Availability score with reasons
 - [ ] Web interface
 - [ ] Skill-based recommendations
