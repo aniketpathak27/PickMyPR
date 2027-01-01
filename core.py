@@ -44,3 +44,24 @@ def get_issue(link):
     response.raise_for_status()
 
     return response.json()
+
+
+def get_verdict(issue):
+
+    claimed_by = []
+
+    if issue["state"] == "closed":
+        verdict = "closed"
+    elif issue["assignees"]:
+        verdict = "assigned"
+    else:
+        claimed_by = [c["user"]["login"] for c in check_comments(issue)]
+        verdict = "claimed" if claimed_by  else "free"
+
+    return {
+        "title": issue["title"],
+        "link": issue["html_url"],
+        "verdict": verdict,
+        "claimed_by": claimed_by
+    }
+    
