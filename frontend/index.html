@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PickMyPR: find issues that are still free</title>
+    <link rel="stylesheet" href="/frontend/src/index.css" />
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="wrap">
+        <a class="logo" href="#">PickMyPR</a>
+        <div class="links">
+          <a href="#search">Search</a>
+          <a href="#how">How it works</a>
+          <a class="outline" href="https://github.com/aniketpathak27/PickMyPR"
+            >View on GitHub</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <main class="wrap">
+      <header class="hero">
+        <h1>Find an issue that's still free</h1>
+        <p>
+          Paste a GitHub issue link or search by language to find your next pull
+          request.
+        </p>
+      </header>
+
+      <section class="panel" id="search">
+        <form>
+          <label for="link">Paste a link to check</label>
+          <div class="row">
+            <input
+              id="link"
+              name="link"
+              type="url"
+              placeholder="https://github.com/owner/repo/issues/1"
+              required
+            />
+            <button type="submit">Check link</button>
+          </div>
+        </form>
+
+        <div class="or">OR</div>
+
+        <form>
+          <label for="language">Search for open issues</label>
+          <div class="row">
+            <input
+              id="language"
+              name="language"
+              placeholder="Language, e.g. python"
+              required
+            />
+            <input
+              name="keyword"
+              placeholder="Keyword, e.g. fastapi"
+              aria-label="Keyword"
+            />
+            <button type="submit">Search</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="section">
+        <h2>Example results</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut
+              facere quam expedita ipsa recusandae ex non architecto corrupti
+              cum eveniet?
+            </h3>
+          </article>
+          <article class="card">
+            <h3>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              Doloremque exercitationem rem minima reprehenderit quibusdam est
+              commodi recusandae tempora modi neque.
+            </h3>
+          </article>
+          <article class="card">
+            <h3>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Rem illo
+              alias reprehenderit beatae error, minima est perspiciatis maxime
+              repudiandae unde!
+            </h3>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="how">
+        <h2>How it works</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>1. Find</h3>
+            <p class="text">
+              Search open, unassigned "good first issue" issues.
+            </p>
+          </div>
+          <div class="card">
+            <h3>2. Check</h3>
+            <p class="text">
+              See if it's closed, assigned or claimed in the comments.
+            </p>
+          </div>
+          <div class="card">
+            <h3>3. Contribute</h3>
+            <p class="text">Open it on GitHub and start your pull request.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Comment checks can miss some claims, so read the issue before you start.
+    </footer>
+  </body>
+</html>
